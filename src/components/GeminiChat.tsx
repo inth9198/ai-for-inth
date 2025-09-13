@@ -1,0 +1,56 @@
+import { useState } from 'react';
+import { generateText } from '../lib/gemini';
+
+export function GeminiChat() {
+  const [input, setInput] = useState('');
+  const [response, setResponse] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input.trim()) return;
+
+    setLoading(true);
+    try {
+      const result = await generateText(input);
+      setResponse(result);
+    } catch (error) {
+      setResponse('Error: ' + (error as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-lg">
+      <h2 className="text-2xl font-bold mb-4 text-gray-800">Google Gemini AI Chat</h2>
+      
+      <form onSubmit={handleSubmit} className="mb-4">
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask Gemini AI anything..."
+            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            disabled={loading}
+          />
+          <button
+            type="submit"
+            disabled={loading || !input.trim()}
+            className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {loading ? 'Thinking...' : 'Send'}
+          </button>
+        </div>
+      </form>
+
+      {response && (
+        <div className="p-4 bg-gray-50 rounded-lg">
+          <h3 className="font-semibold mb-2">AI Response:</h3>
+          <p className="whitespace-pre-wrap">{response}</p>
+        </div>
+      )}
+    </div>
+  );
+}
