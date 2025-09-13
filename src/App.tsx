@@ -9,14 +9,12 @@ function App() {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 py-8 mr-80">
       <div className="container mx-auto px-4">
         {/* Header */}
         <header className="text-center mb-12">
-          <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-            <h1 className="text-5xl font-bold mb-3 tracking-tight">
-              🏠 인테리어 하우스
-            </h1>
+          <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text">
+            <h1 className="text-5xl font-bold mb-3">🏠 인테리어 하우스</h1>
           </div>
           <div className="mt-6 flex justify-center">
             <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-green-100 to-blue-100 rounded-full">
@@ -92,8 +90,7 @@ function App() {
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="flex items-center space-x-2">
                 <span className="text-2xl">🏠</span>
-
-                <span className="text-lg font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                <span className="text-lg font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text">
                   인테리어 하우스
                 </span>
               </div>
