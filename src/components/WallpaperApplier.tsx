@@ -178,11 +178,12 @@ export function WallpaperApplier() {
               />
 
               {roomFile && (
-                <div className="mt-6">
+                <div className="mt-6 flex justify-center">
                   <img
                     src={URL.createObjectURL(roomFile)}
                     alt="선택된 방 이미지"
-                    className="w-full h-48 object-cover rounded-xl shadow-md"
+                    className="max-w-full object-contain rounded-xl shadow-md"
+                    style={{ maxHeight: '300px', maxWidth: '100%' }}
                   />
                 </div>
               )}
@@ -226,11 +227,12 @@ export function WallpaperApplier() {
               />
 
               {wallpaperFile && (
-                <div className="mt-6">
+                <div className="mt-6 flex justify-center">
                   <img
                     src={URL.createObjectURL(wallpaperFile)}
                     alt="선택된 벽지 이미지"
-                    className="w-full h-48 object-cover rounded-xl shadow-md"
+                    className="max-w-full object-contain rounded-xl shadow-md"
+                    style={{ maxHeight: '300px', maxWidth: '100%' }}
                   />
                 </div>
               )}
@@ -286,9 +288,7 @@ export function WallpaperApplier() {
                   <span className="text-3xl mr-3">✨</span>
                   생성된 인테리어 이미지
                 </h3>
-                <p className="text-gray-600">
-                  나노바나나 AI가 생성한 벽지 적용 결과입니다
-                </p>
+                <p className="text-gray-600">생성한 벽지 적용 결과입니다</p>
               </div>
 
               <div className="flex justify-center mb-6">
@@ -296,8 +296,8 @@ export function WallpaperApplier() {
                   <img
                     src={generatedImage}
                     alt="벽지가 적용된 방"
-                    className="max-w-full h-auto rounded-2xl shadow-lg transition-transform duration-300 group-hover:scale-105"
-                    style={{ maxHeight: '600px' }}
+                    className="max-w-full object-contain rounded-2xl shadow-lg transition-transform duration-300 group-hover:scale-105"
+                    style={{ maxHeight: '500px', maxWidth: '100%' }}
                   />
                 </div>
               </div>
