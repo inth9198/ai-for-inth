@@ -14,19 +14,23 @@ React + TypeScript + Vite + pnpm + Google Gemini AI를 사용한 데모 애플�
 ## ⚡ 빠른 시작
 
 ### 1. 의존성 설치
+
 ```bash
 pnpm install
 ```
 
 ### 2. 환경 변수 설정
+
 1. `.env` 파일을 열어주세요
 2. [Google AI Studio](https://makersuite.google.com/app/apikey)에서 API 키를 발급받으세요
 3. 다음과 같이 API 키를 설정하세요:
+
 ```env
 VITE_GEMINI_API_KEY=your_actual_api_key_here
 ```
 
 ### 3. 개발 서버 실행
+
 ```bash
 pnpm dev
 ```
@@ -36,11 +40,13 @@ pnpm dev
 ## 🎯 주요 기능
 
 ### 1. 텍스트 채팅
+
 - Google Gemini AI와 실시간 채팅
 - 다양한 질문과 요청 처리
 - TypeScript로 타입 안전성 보장
 
 ### 2. 이미지 분석
+
 - 이미지 업로드 및 AI 분석
 - 사용자 정의 프롬프트 지원
 - 다양한 이미지 포맷 지원

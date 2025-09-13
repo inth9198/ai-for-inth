@@ -30,8 +30,10 @@ export function ImageAnalyzer() {
 
   return (
     <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-lg">
-      <h2 className="text-2xl font-bold mb-4 text-gray-800">Image Analysis with Gemini AI</h2>
-      
+      <h2 className="text-2xl font-bold mb-4 text-gray-800">
+        Image Analysis with Gemini AI
+      </h2>
+
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -52,7 +54,7 @@ export function ImageAnalyzer() {
           <input
             type="text"
             value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
+            onChange={e => setPrompt(e.target.value)}
             placeholder="What would you like to know about this image?"
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
@@ -60,7 +62,9 @@ export function ImageAnalyzer() {
 
         {selectedFile && (
           <div>
-            <p className="text-sm text-gray-600 mb-2">Selected: {selectedFile.name}</p>
+            <p className="text-sm text-gray-600 mb-2">
+              Selected: {selectedFile.name}
+            </p>
             <img
               src={URL.createObjectURL(selectedFile)}
               alt="Selected"

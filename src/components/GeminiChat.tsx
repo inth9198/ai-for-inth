@@ -23,14 +23,16 @@ export function GeminiChat() {
 
   return (
     <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-lg">
-      <h2 className="text-2xl font-bold mb-4 text-gray-800">Google Gemini AI Chat</h2>
-      
+      <h2 className="text-2xl font-bold mb-4 text-gray-800">
+        Google Gemini AI Chat
+      </h2>
+
       <form onSubmit={handleSubmit} className="mb-4">
         <div className="flex gap-2">
           <input
             type="text"
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={e => setInput(e.target.value)}
             placeholder="Ask Gemini AI anything..."
             className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             disabled={loading}
