@@ -103,201 +103,240 @@ export function WallpaperApplier() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto">
-      {/* Hero Section */}
-      <div className="text-center mb-8">
-        <div className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-100 to-indigo-100 rounded-full mb-4">
-          <span className="text-2xl mr-2">🎨</span>
-          <span className="text-lg font-bold text-purple-800">
-            벽지 시뮬레이터
-          </span>
+    <div className="space-y-12">
+      {/* Apple-style Header */}
+      <div className="text-center">
+        <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-50 rounded-3xl mb-6">
+          <span className="text-3xl">🎨</span>
         </div>
-        <h2 className="text-3xl font-bold text-gray-800 mb-2">
-          AI 기반 실시간 벽지 적용
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 tracking-tight">
+          AI 벽지 시뮬레이터
         </h2>
+        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          나노바나나 AI가 실시간으로 벽지를 적용한 모습을 생성해드립니다
+        </p>
       </div>
 
-      {/* Main Content Card */}
-      <div className="bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden">
-        <div className="p-8">
-          {/* Status Banner */}
-          <div className="mb-8 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl border border-green-200">
-            <div className="flex items-center justify-center">
-              <div className="flex items-center space-x-3">
-                <div className="relative">
-                  <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
-                </div>
-                <div>
-                  <p className="font-semibold text-green-800">AI 연결됨</p>
-                </div>
-              </div>
-            </div>
+      {/* Quick Start Section */}
+      <div className="bg-blue-50 rounded-2xl p-6 border border-blue-100">
+        <label className="flex items-start space-x-4 cursor-pointer group">
+          <div className="mt-1">
+            <input
+              type="checkbox"
+              checked={useDefaultImages}
+              onChange={e => setUseDefaultImages(e.target.checked)}
+              className="w-5 h-5 rounded-lg border-2 border-blue-300 bg-white text-blue-600 focus:ring-blue-500 focus:ring-2 transition-all"
+            />
           </div>
-
-          {/* Image Selection Section */}
-          <div className="space-y-6 mb-8">
-            {/* Default Images Option */}
-            <div className="p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-200">
-              <label className="flex items-center space-x-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={useDefaultImages}
-                  onChange={e => setUseDefaultImages(e.target.checked)}
-                  className="w-5 h-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
-                />
-                <div>
-                  <span className="text-lg font-semibold text-gray-800">
-                    ✨ 샘플 이미지로 빠른 체험
-                  </span>
-                  <p className="text-sm text-gray-600 mt-1">
-                    준비된 방과 벽지 이미지로 바로 테스트해보세요 (roomA.jpeg +
-                    wallpaper2.jpeg)
-                  </p>
-                </div>
-              </label>
+          <div className="flex-1">
+            <div className="text-xl font-semibold text-blue-900 mb-2 flex items-center">
+              <span className="mr-3">✨</span>
+              샘플 이미지로 빠른 체험
             </div>
-
-            {/* Custom Images Grid */}
-            <div className="grid md:grid-cols-2 gap-6">
-              {/* Room Image Upload */}
-              <div className="bg-white p-6 rounded-2xl border-2 border-dashed border-gray-200 hover:border-indigo-300 transition-colors">
-                <div className="text-center">
-                  <span className="text-3xl mb-2 block">🏠</span>
-                  <label className="block text-lg font-semibold text-gray-800 mb-2">
-                    방 이미지 업로드
-                  </label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleRoomFileChange}
-                    disabled={useDefaultImages}
-                    className="block w-full text-sm text-gray-500
-                             file:mr-4 file:py-3 file:px-6
-                             file:rounded-full file:border-0
-                             file:text-sm file:font-semibold
-                             file:bg-indigo-50 file:text-indigo-700
-                             hover:file:bg-indigo-100
-                             disabled:opacity-50 disabled:cursor-not-allowed"
-                  />
-                  {roomFile && (
-                    <div className="mt-4">
-                      <img
-                        src={URL.createObjectURL(roomFile)}
-                        alt="선택된 방 이미지"
-                        className="w-full h-40 object-cover rounded-xl border shadow-md"
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Wallpaper Image Upload */}
-              <div className="bg-white p-6 rounded-2xl border-2 border-dashed border-gray-200 hover:border-purple-300 transition-colors">
-                <div className="text-center">
-                  <span className="text-3xl mb-2 block">🎨</span>
-                  <label className="block text-lg font-semibold text-gray-800 mb-2">
-                    벽지 이미지 업로드
-                  </label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleWallpaperFileChange}
-                    disabled={useDefaultImages}
-                    className="block w-full text-sm text-gray-500
-                             file:mr-4 file:py-3 file:px-6
-                             file:rounded-full file:border-0
-                             file:text-sm file:font-semibold
-                             file:bg-purple-50 file:text-purple-700
-                             hover:file:bg-purple-100
-                             disabled:opacity-50 disabled:cursor-not-allowed"
-                  />
-                  {wallpaperFile && (
-                    <div className="mt-4">
-                      <img
-                        src={URL.createObjectURL(wallpaperFile)}
-                        alt="선택된 벽지 이미지"
-                        className="w-full h-40 object-cover rounded-xl border shadow-md"
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+            <p className="text-blue-700">
+              준비된 모던 거실과 고급 벽지로 바로 테스트해보세요
+            </p>
           </div>
+        </label>
+      </div>
 
-          {/* Custom Prompt Section */}
-
-          {/* Generate Button */}
-          <button
-            onClick={handleApplyWallpaper}
-            disabled={
-              loading || (!useDefaultImages && (!roomFile || !wallpaperFile))
-            }
-            className="w-full px-8 py-4 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-lg rounded-2xl hover:from-indigo-600 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-lg hover:shadow-xl"
+      {/* Upload Section */}
+      <div className="grid md:grid-cols-2 gap-8">
+        {/* Room Upload */}
+        <div className="group">
+          <div
+            className={`bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 transition-all duration-300 ${
+              useDefaultImages
+                ? 'opacity-60'
+                : 'hover:border-blue-300 hover:bg-blue-50/50'
+            }`}
           >
-            {loading
-              ? '벽지 적용 이미지를 생성 중...'
-              : '🚀 벽지 적용 이미지 생성하기'}
-          </button>
+            <div className="p-8 text-center">
+              <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-2xl flex items-center justify-center">
+                <span className="text-3xl">🏠</span>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                방 이미지
+              </h3>
+              <p className="text-gray-600 mb-6 text-sm">
+                벽지를 적용할 공간을 선택하세요
+              </p>
 
-          {/* Results Section */}
-          {(result || generatedImage) && (
-            <div className="mt-8 space-y-6">
-              {/* 디버깅용 상태 표시 */}
-              <div className="p-2 bg-yellow-100 rounded text-xs">
-                <p>
-                  🔍 디버그: result={result ? '있음' : '없음'}, generatedImage=
-                  {generatedImage ? '있음' : '없음'}
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleRoomFileChange}
+                disabled={useDefaultImages}
+                className="block w-full text-sm text-gray-600
+                         file:mr-4 file:py-3 file:px-6
+                         file:rounded-full file:border-0
+                         file:text-sm file:font-medium
+                         file:bg-blue-50 file:text-blue-700
+                         hover:file:bg-blue-100
+                         disabled:opacity-50 disabled:cursor-not-allowed
+                         transition-all duration-300"
+              />
+
+              {roomFile && (
+                <div className="mt-6">
+                  <img
+                    src={URL.createObjectURL(roomFile)}
+                    alt="선택된 방 이미지"
+                    className="w-full h-48 object-cover rounded-xl shadow-md"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Wallpaper Upload */}
+        <div className="group">
+          <div
+            className={`bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 transition-all duration-300 ${
+              useDefaultImages
+                ? 'opacity-60'
+                : 'hover:border-purple-300 hover:bg-purple-50/50'
+            }`}
+          >
+            <div className="p-8 text-center">
+              <div className="w-16 h-16 mx-auto mb-4 bg-purple-100 rounded-2xl flex items-center justify-center">
+                <span className="text-3xl">🎨</span>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                벽지 패턴
+              </h3>
+              <p className="text-gray-600 mb-6 text-sm">
+                적용할 벽지 디자인을 선택하세요
+              </p>
+
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleWallpaperFileChange}
+                disabled={useDefaultImages}
+                className="block w-full text-sm text-gray-600
+                         file:mr-4 file:py-3 file:px-6
+                         file:rounded-full file:border-0
+                         file:text-sm file:font-medium
+                         file:bg-purple-50 file:text-purple-700
+                         hover:file:bg-purple-100
+                         disabled:opacity-50 disabled:cursor-not-allowed
+                         transition-all duration-300"
+              />
+
+              {wallpaperFile && (
+                <div className="mt-6">
+                  <img
+                    src={URL.createObjectURL(wallpaperFile)}
+                    alt="선택된 벽지 이미지"
+                    className="w-full h-48 object-cover rounded-xl shadow-md"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Apple-style Generate Button */}
+      <div className="text-center">
+        <button
+          onClick={handleApplyWallpaper}
+          disabled={
+            loading || (!useDefaultImages && (!roomFile || !wallpaperFile))
+          }
+          className="group relative inline-flex items-center justify-center px-12 py-4 
+                     bg-blue-600 hover:bg-blue-700 
+                     disabled:bg-gray-400 disabled:cursor-not-allowed 
+                     text-white font-semibold text-lg rounded-2xl 
+                     transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105
+                     focus:outline-none focus:ring-4 focus:ring-blue-500/50"
+        >
+          <div className="flex items-center space-x-3">
+            {loading ? (
+              <>
+                <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                <span>AI가 이미지를 생성 중...</span>
+              </>
+            ) : (
+              <>
+                <span className="text-2xl">🚀</span>
+                <span>벽지 적용 이미지 생성하기</span>
+              </>
+            )}
+          </div>
+
+          {/* Apple-style button shine effect */}
+          <div
+            className="absolute inset-0 rounded-2xl bg-gradient-to-r from-transparent via-white/20 to-transparent 
+                          opacity-0 group-hover:opacity-100 transition-opacity duration-300 
+                          transform -skew-x-12 group-hover:animate-pulse"
+          ></div>
+        </button>
+      </div>
+
+      {/* Results Section */}
+      {(result || generatedImage) && (
+        <div className="space-y-8">
+          {generatedImage && (
+            <div className="bg-gray-50 rounded-2xl border border-gray-200 p-8">
+              <div className="text-center mb-6">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2 flex items-center justify-center">
+                  <span className="text-3xl mr-3">✨</span>
+                  생성된 인테리어 이미지
+                </h3>
+                <p className="text-gray-600">
+                  나노바나나 AI가 생성한 벽지 적용 결과입니다
                 </p>
               </div>
-              {generatedImage && (
-                <div className="p-6 bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl border border-green-200">
-                  <h3 className="text-xl font-semibold mb-4 text-gray-800 flex items-center">
-                    벽지가 적용된 방
-                  </h3>
-                  <div className="flex justify-center mb-4">
-                    <img
-                      src={generatedImage}
-                      alt="벽지가 적용된 방"
-                      className="max-w-full h-auto rounded-xl border shadow-lg"
-                      style={{ maxHeight: '600px' }}
-                    />
-                  </div>
-                  <div className="flex gap-3 justify-center">
-                    <a
-                      href={generatedImage}
-                      download="interior-house-wallpaper-result.png"
-                      className="px-6 py-3 bg-blue-500 text-white rounded-xl hover:bg-blue-600 transition-colors font-medium"
-                    >
-                      📥 이미지 다운로드
-                    </a>
-                    <button
-                      onClick={() =>
-                        navigator.clipboard.writeText(generatedImage)
-                      }
-                      className="px-6 py-3 bg-gray-500 text-white rounded-xl hover:bg-gray-600 transition-colors font-medium"
-                    >
-                      📋 이미지 URL 복사
-                    </button>
-                  </div>
-                </div>
-              )}
 
-              {result && (
-                <div className="p-6 bg-gray-50 rounded-2xl border border-gray-200">
-                  <h3 className="text-lg font-semibold mb-3 text-gray-800 flex items-center">
-                    <span className="text-xl mr-2">🍌</span>
-                    AI 응답
-                  </h3>
-                  <p className="whitespace-pre-wrap text-gray-700 leading-relaxed">
-                    {result}
-                  </p>
+              <div className="flex justify-center mb-6">
+                <div className="relative group">
+                  <img
+                    src={generatedImage}
+                    alt="벽지가 적용된 방"
+                    className="max-w-full h-auto rounded-2xl shadow-lg transition-transform duration-300 group-hover:scale-105"
+                    style={{ maxHeight: '600px' }}
+                  />
                 </div>
-              )}
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href={generatedImage}
+                  download="interior-house-wallpaper-result.png"
+                  className="flex items-center justify-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl 
+                           transition-all duration-300 hover:scale-105 font-medium shadow-md"
+                >
+                  <span className="text-lg mr-2">📥</span>
+                  이미지 다운로드
+                </a>
+                <button
+                  onClick={() => navigator.clipboard.writeText(generatedImage)}
+                  className="flex items-center justify-center px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-xl 
+                           transition-all duration-300 hover:scale-105 font-medium shadow-md"
+                >
+                  <span className="text-lg mr-2">📋</span>
+                  이미지 URL 복사
+                </button>
+              </div>
+            </div>
+          )}
+
+          {result && !generatedImage && (
+            <div className="bg-gray-50 rounded-2xl border border-gray-200 p-8">
+              <h3 className="text-xl font-semibold mb-4 text-gray-900 flex items-center">
+                <span className="text-2xl mr-3">🤖</span>
+                AI 응답
+              </h3>
+              <p className="whitespace-pre-wrap text-gray-700 leading-relaxed">
+                {result}
+              </p>
             </div>
           )}
         </div>
-      </div>
+      )}
     </div>
   );
 }
